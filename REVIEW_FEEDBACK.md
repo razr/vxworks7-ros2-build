@@ -30,6 +30,13 @@ output alone.
 subscriber. A PASS without a subscriber says nothing about that, and CI reports
 it as green.
 
+**Done:** branch `lyrical-tests-prompt` (`b7e405e`, "tests: wait for the shell
+prompt, fail when it or a node does not come"). Tests 04-08 fail when the
+telnet console is not reachable. The same change also makes the tests fail when
+the shell prompt or the publisher's output does not come, and waits for a fresh
+prompt before typing a command: a CI run had typed the talker into the
+previous prompt, and the tests went on without a talker.
+
 ### `run-qemu.sh` requires KVM (Medium)
 
 `toolkit/scripts/run-qemu.sh` always passes `-enable-kvm`.
