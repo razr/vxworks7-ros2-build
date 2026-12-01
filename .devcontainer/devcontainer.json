@@ -1,0 +1,21 @@
+{
+  "name": "VxWorks ROS 2 Lyrical",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "ROS_DISTRO": "lyrical"
+    }
+  },
+  "workspaceFolder": "/workspaces/vxworks7-ros2-build",
+  "mounts": [
+    "source=${localEnv:HOME}/Downloads/wrsdk,target=/wrsdk,type=bind,consistency=cached"
+  ],
+  "containerEnv": {
+    "WIND_SDK_HOME": "/wrsdk",
+    "ROS_DISTRO": "lyrical"
+  },
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}

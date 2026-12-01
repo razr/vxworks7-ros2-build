@@ -176,6 +176,21 @@ mkdir ~/Downloads/wrsdk && cd ~/Downloads/wrsdk
 tar -jxvf ~/Downloads/wrsdk-vxworks7-raspberrypi4b-1.10.0.tar.bz2 --strip 1
 ```
 
+### Build in a VS Code Dev Container
+
+The devcontainer provides the Ubuntu 26.04 build tools while keeping the
+workspace on the host. The VxWorks SDK remains on the host and is mounted
+read-write at `/wrsdk`; the build still cross-compiles ROS 2 for VxWorks.
+
+1. Install Docker Engine and the VS Code Dev Containers extension.
+2. Extract the SDK to `~/Downloads/wrsdk` as shown above.
+3. Open this repository in VS Code and run **Dev Containers: Reopen in
+   Container**.
+
+The devcontainer sources `/wrsdk/sdkenv.sh` in new Bash terminals. From the
+repository root, run `make info`, `make`, and `make image` as usual. SDK changes
+made by the build are written to the host SDK directory.
+
 ### Run Docker image e.g. `lyrical`
 
 ```bash
